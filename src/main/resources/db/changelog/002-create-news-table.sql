@@ -1,0 +1,7 @@
+CREATE TABLE news (
+    id BIGSERIAL PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    text TEXT NOT NULL,
+    date TIMESTAMP,
+    category_id BIGINT NOT NULL REFERENCES categories(id) ON DELETE CASCADE
+);
