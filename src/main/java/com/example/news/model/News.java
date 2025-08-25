@@ -1,57 +1,57 @@
 package com.example.news.model;
 
-
-import com.fasterxml.jackson.annotation.JsonInclude;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
-
-
 import java.time.Instant;
 
-
-@JsonInclude(JsonInclude.Include.NON_NULL)
+@Entity
+@Table(name = "news")
 public class News {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-
-    @NotBlank(message = "title must not be blank")
-    @Size(max = 255, message = "title must be <= 255 characters")
+    @NotBlank
     private String title;
 
-
-    @NotBlank(message = "text must not be blank")
+    @NotBlank
+    @Column(columnDefinition = "TEXT")
     private String text;
 
-
-    /**
-     * Дата/время публикации. Если в запросе не передана — сервер выставит текущий момент (UTC).
-     */
     private Instant date;
 
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "category_id")
+    private Category category;
 
     public News() {}
 
-
-    public News(Long id, String title, String text, Instant date) {
+    public News(Long id, String title, String text, Instant date, Category category) {
         this.id = id;
         this.title = title;
         this.text = text;
         this.date = date;
+        this.category = category;
     }
-
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
-
     public String getTitle() { return title; }
     public void setTitle(String title) { this.title = title; }
-
 
     public String getText() { return text; }
     public void setText(String text) { this.text = text; }
 
-
     public Instant getDate() { return date; }
     public void setDate(Instant date) { this.date = date; }
+
+    // 🔧 FIX: геттер и сеттер для category
+    public Category getCategory() {
+        return category;
+    }
+
+    public void setCategory(Category category) {
+        this.category = category;
+    }
 }
